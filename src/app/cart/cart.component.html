@@ -1,0 +1,42 @@
+<div class="cart-container">
+  <div class="cart-items" *ngIf="items.length > 0; else emptyCart">
+    <div *ngFor="let item of items" class="item-row">
+      <img [src]="item.url" class="cart-img" [alt]="item.name">
+      <div class="item-details">
+        <h3>{{ item.name }}</h3>
+        <p>{{ item.price | currency }}</p>
+        
+        <label>Amount: </label>
+        <input type="number" [(ngModel)]="item.amount" (ngModelChange)="updateAmount(item, $event)" min="1">
+        
+        <button type="button" (click)="removeItem(item.id)" class="remove-btn">
+          Remove
+        </button>
+      </div>
+    </div>
+    <h2 class="total-label">Total: {{ total | currency }}</h2>
+  </div>
+
+  <ng-template #emptyCart>
+    <div class="empty-msg">Your cart is empty! <a routerLink="/">Go Shopping</a></div>
+  </ng-template>
+
+  <form #checkoutForm="ngForm" (ngSubmit)="onSubmit()" class="checkout-form">
+    <div class="form-group">
+      <label>Full name</label>
+      <input type="text" name="fullName" [(ngModel)]="fullName" required minlength="3" placeholder="(minimum 3 characters)">
+    </div>
+
+    <div class="form-group">
+      <label>Address</label>
+      <input type="text" name="address" [(ngModel)]="address" required minlength="6" placeholder="(minimum 6 characters)">
+    </div>
+
+    <div class="form-group">
+      <label>Credit card number</label>
+      <input type="text" name="creditCard" [(ngModel)]="creditCard" required pattern="^[0-9]{16}$" placeholder="(16-digit number)">
+    </div>
+
+    <button type="submit" [disabled]="checkoutForm.invalid" class="submit-btn">Submit</button>
+  </form>
+</div>

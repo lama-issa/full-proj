@@ -1,0 +1,19 @@
+<div class="product-item">
+  <img [src]="product.url" [alt]="product.name" class="product-image" [routerLink]="['/product', product.id]">
+  <div class="product-details">
+    <h3 class="product-name">{{ product.name }}</h3>
+    <p class="product-price">{{ product.price | currency }}</p>
+    
+    <div class="action-section">
+      <select [(ngModel)]="selectedAmount" class="amount-select">
+        <option *ngFor="let n of [1,2,3,4,5]" [value]="n">{{ n }}</option>
+      </select>
+      <button (click)="onSubmit()" class="add-btn">Add to cart</button>
+    </div>
+
+    <p *ngIf="isAdded" style="color: green; font-weight: bold; margin-top: 10px;">
+      Added successfully!
+    </p>
+    
+  </div>
+</div>
